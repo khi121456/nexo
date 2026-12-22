@@ -1,0 +1,4 @@
+node_modules/
+trabalho/
+.nexo-estado.json
+.env
