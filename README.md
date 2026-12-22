@@ -13,7 +13,22 @@ Celular (app Nexo)  ──voz/texto──▶  Seu servidor (este projeto)  ─�
 - Node.js 18 ou mais novo.
 - Uma chave de API da Anthropic, criada em https://platform.claude.com. O uso é cobrado por consumo e não entra na assinatura do Claude.
 
-## Instalação
+## Instalação rápida numa VPS (Ubuntu ou Debian)
+
+1. Contrate uma VPS com Ubuntu 24.04 e **pelo menos 2 GB de RAM**.
+2. Entre nela como root (`ssh root@IP-DA-VPS`) e rode:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/khi121456/nexo/main/deploy/instalar-vps.sh -o instalar-vps.sh && bash instalar-vps.sh
+   ```
+3. O script instala o Node.js e o Nexo e deixa tudo rodando como serviço, que liga sozinho quando a VPS reinicia. No caminho ele pede:
+   - a **chave da API** (cole; ela não aparece na tela);
+   - uma **senha** para o app;
+   - um **link de login do Tailscale**: abra o link e entre com a mesma conta que você vai usar no celular. Se aparecer outro link pedindo para ativar o HTTPS, abra e ative também.
+4. No celular, instale o app **Tailscale**, entre na mesma conta e abra o endereço `https://….ts.net` que o script mostrou no final.
+
+Para atualizar depois, rode `bash /home/nexo/nexo/deploy/instalar-vps.sh` de novo. Para trocar a senha ou a chave, rode `TROCAR_SEGREDOS=1 bash /home/nexo/nexo/deploy/instalar-vps.sh`.
+
+## Instalação manual
 
 ```bash
 git clone https://github.com/khi121456/nexo.git
@@ -39,6 +54,7 @@ Configurações opcionais:
 | `NEXO_PASTA` | `./trabalho` | Pasta onde o Nexo cria e edita os projetos |
 | `NEXO_MODELO` | `claude-opus-5-6` | Modelo usado (por exemplo `claude-sonnet-5-6`, que sai mais barato) |
 | `PORT` | `8787` | Porta do servidor |
+| `HOST` | `127.0.0.1` | Endereço em que o servidor escuta. O padrão só aceita conexões da própria máquina; o Tailscale faz a ponte |
 
 ## Abrir no celular (precisa de HTTPS)
 

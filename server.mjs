@@ -9,6 +9,7 @@ import { query } from '@anthropic-ai/claude-agent-sdk';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const PORT = +(process.env.PORT || 8787);
+const HOST = process.env.HOST || '127.0.0.1'; // só este computador; o Tailscale faz a ponte com o celular
 const SENHA = process.env.NEXO_SENHA || '';
 const PASTA = path.resolve(process.env.NEXO_PASTA || path.join(DIR, 'trabalho'));
 const MODELO = process.env.NEXO_MODELO || 'claude-opus-5-6';
@@ -159,8 +160,8 @@ wss.on('connection', (ws) => {
   ws.on('close', () => { interromper(); });
 });
 
-servidor.listen(PORT, () => {
-  console.log(`Nexo no ar: http://localhost:${PORT}`);
+servidor.listen(PORT, HOST, () => {
+  console.log(`Nexo no ar: http://${HOST}:${PORT}`);
   console.log(`Pasta de trabalho: ${PASTA}`);
   console.log(`Modelo: ${MODELO}`);
 });
